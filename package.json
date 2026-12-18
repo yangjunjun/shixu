@@ -1,0 +1,24 @@
+{
+ "name": "shixu",
+ "private": true,
+ "type": "module",
+ "engines": {
+  "node": ">=20"
+ },
+ "scripts": {
+  "dev": "node scripts/build.js --serve",
+  "build": "node scripts/build.js",
+  "test": "node --test tests/*.test.js",
+  "test:e2e": "playwright test",
+  "format": "prettier --write src tests scripts playwright.config.js",
+  "check": "eslint src && npm test && npm run build && prettier --check src tests scripts playwright.config.js",
+  "deploy": "npm run check && npm run test:e2e && node scripts/publish.js"
+ },
+ "devDependencies": {
+  "@playwright/test": "1.56.1",
+  "esbuild": "0.25.12",
+  "eslint": "9.39.1",
+  "globals": "16.5.0",
+  "prettier": "3.5.3"
+ }
+}
