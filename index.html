@@ -1,33 +1,56 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>时序 · 可视化任务编排器</title><link rel="stylesheet" href="style.css">
-<body>
-<header>
-<div class="brand"><i></i>时序</div><span class="div"></span>
-<button id="project" onclick="projects()"></button><small id="saved">本地保存</small>
-<div class="space"></div>
-<button data-icon="undo" id="undo" title="撤销 Ctrl+Z" onclick="historyStep(-1)"></button>
-<button data-icon="redo" id="redo" title="重做 Ctrl+Shift+Z" onclick="historyStep(1)"></button>
-<span class="div"></span>
-<button data-icon="folder" onclick="projects()">项目</button>
-<button class="primary" data-icon="plus" onclick="add()">添加任务</button>
-</header>
-<nav>
-<button class="play" data-icon="play" id="play" onclick="togglePlay()">模拟执行</button>
-<button data-icon="reset" title="回到起点" onclick="pausePlayback();seek(0)"></button>
-<select id="speed" title="播放速度"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="5">5×</option></select>
-<span class="div"></span><span id="total"></span><div class="space"></div>
-<button data-icon="link" id="auto" onclick="autoChange()">联动</button>
-<button data-icon="snap" id="snap" onclick="snap=!snap;draw()">吸附</button>
-<button data-icon="edge" id="lines" onclick="lines=!lines;draw()">依赖线</button>
-<button data-icon="path" id="critical" onclick="critical=!critical;draw()">关键路径</button>
-<span class="div"></span>
-<div class="zoom"><button data-icon="minus" onclick="scale(.8)" title="缩小"></button><button id="percent" title="恢复 100%" onclick="zoom=1;draw()">100%</button><button data-icon="plus" onclick="scale(1.25)" title="放大"></button></div>
-<button data-icon="fit" title="适应全图" onclick="fit()"></button>
-</nav>
-<main id="scroll"><div id="board"></div></main>
-<section id="props"></section>
-<footer><span data-icon="move">拖动任务块移动或换轨</span><span data-icon="size">拖动边缘调整时长</span><span data-icon="edge">从右侧圆点拖出依赖线</span><div class="space"></div><button data-icon="help" onclick="help()">操作指南</button></footer>
-<dialog id="dlg"></dialog><div id="toast" hidden></div><div id="tip" hidden></div>
-<input type="file" id="file" accept=".json" hidden>
-<script src="model.js"></script><script src="app.js"></script></body></html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>时序 · 可视化任务编排器</title
+  ><link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <div class="brand"><i></i>时序</div>
+      <span class="div"></span> <button id="project" data-cmd="projects"></button
+      ><small id="saved">本地保存</small>
+      <div class="space"></div>
+      <button data-icon="undo" id="undo" title="撤销 Ctrl+Z" data-cmd="undo"></button>
+      <button data-icon="redo" id="redo" title="重做 Ctrl+Shift+Z" data-cmd="redo"></button>
+      <span class="div"></span>
+      <button data-icon="folder" data-cmd="projects">项目</button>
+      <button class="primary" data-icon="plus" data-cmd="add">添加任务</button>
+    </header>
+    <nav>
+      <button class="play" data-icon="play" id="play" data-cmd="togglePlay">模拟执行</button>
+      <button data-icon="reset" title="回到起点" data-cmd="reset"></button>
+      <select id="speed" title="播放速度">
+        <option value=".5">0.5×</option>
+        <option selected value="1">1×</option>
+        <option value="2">2×</option>
+        <option value="5">5×</option>
+      </select>
+      <span class="div"></span><span id="total"></span>
+      <div class="space"></div>
+      <button data-icon="link" id="auto" data-cmd="autoChange">联动</button>
+      <button data-icon="snap" id="snap" data-cmd="snap">吸附</button>
+      <button data-icon="edge" id="lines" data-cmd="lines">依赖线</button>
+      <button data-icon="path" id="critical" data-cmd="critical">关键路径</button>
+      <span class="div"></span>
+      <div class="zoom">
+        <button data-icon="minus" data-cmd="zoomOut" title="缩小"></button
+        ><button id="percent" title="恢复 100%" data-cmd="zoomReset">100%</button
+        ><button data-icon="plus" data-cmd="zoomIn" title="放大"></button>
+      </div>
+      <button data-icon="fit" title="适应全图" data-cmd="fit"></button>
+    </nav>
+    <main id="scroll"><div id="board"></div></main>
+    <section id="props"></section>
+    <footer>
+      <span data-icon="move">拖动任务块移动或换轨</span
+      ><span data-icon="size">拖动边缘调整时长</span
+      ><span data-icon="edge">从右侧圆点拖出依赖线</span>
+      <div class="space"></div>
+      <button data-icon="help" data-cmd="help">操作指南</button>
+    </footer>
+    <dialog id="dlg"></dialog>
+    <div id="toast" hidden></div>
+    <div id="tip" hidden></div>
+    <input type="file" id="file" accept=".json" hidden />
+    <script src="app.js"></script>
+  </body>
+</html>
